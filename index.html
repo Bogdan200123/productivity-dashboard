@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Productivity Dashboard</title>
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <link rel="apple-touch-icon" href="icon.jpg">
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registered!', reg))
+                    .catch(err => console.error('SW failed', err));
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Background Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    
+    <div class="container">
+        <!-- Header: Time and Quote -->
+        <header class="glass-panel header-widget">
+            <div class="time-container">
+                <h1 id="current-time">00:00</h1>
+                <p id="greeting">Доброе утро!</p>
+            </div>
+            <div class="quote-container">
+                <p id="quote-text">"Загрузка цитаты..."</p>
+            </div>
+            <button id="settings-btn" class="icon-btn" title="Настройки / Синхронизация">⚙️</button>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Habit Tracker Widget -->
+            <section class="glass-panel widget habits-widget">
+                <h2>Трекер привычек</h2>
+                <div class="habits-list" id="habits-list">
+                    <!-- Habits will be rendered here -->
+                </div>
+                <div class="add-item-form">
+                    <input type="text" id="new-habit-input" placeholder="Новая привычка...">
+                    <button id="add-habit-btn" class="primary-btn">+</button>
+                </div>
+            </section>
+
+            <!-- Tasks Widget -->
+            <section class="glass-panel widget tasks-widget">
+                <h2>Список задач</h2>
+                <div class="task-filters">
+                    <button class="filter-btn active" data-priority="all">Все</button>
+                    <button class="filter-btn" data-priority="high">🔥 Высокий</button>
+                    <button class="filter-btn" data-priority="medium">⚡ Средний</button>
+                    <button class="filter-btn" data-priority="low">🌱 Низкий</button>
+                </div>
+                <div class="tasks-list" id="tasks-list">
+                    <!-- Tasks will be rendered here -->
+                </div>
+                <div class="add-item-form">
+                    <input type="text" id="new-task-input" placeholder="Новая задача...">
+                    <select id="new-task-priority">
+                        <option value="high">Высокий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="low">Низкий</option>
+                    </select>
+                    <button id="add-task-btn" class="primary-btn">+</button>
+                </div>
+            </section>
+
+            <!-- Analytics Widget -->
+            <section class="glass-panel widget analytics-widget">
+                <h2>Прогресс</h2>
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <canvas id="habitsChart"></canvas>
+                    </div>
+                </div>
+                <div class="ai-advice">
+                    <h3>💡 AI Совет</h3>
+                    <p id="ai-advice-text">Анализирую вашу продуктивность...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Settings/Sync Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="glass-panel modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h2>Резервное копирование</h2>
+            <p>Скопируйте код ниже, чтобы перенести данные на другое устройство, или вставьте код с другого устройства.</p>
+            <textarea id="sync-data-textarea" rows="5" placeholder="Вставьте данные сюда..."></textarea>
+            <div class="modal-actions">
+                <button id="export-btn" class="secondary-btn">Экспорт (Копировать)</button>
+                <button id="import-btn" class="primary-btn">Импорт</button>
+            </div>
+            <p id="sync-status-msg" class="status-msg"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
